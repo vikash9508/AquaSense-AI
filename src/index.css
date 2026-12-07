@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aqua-bg: #050D18;
+  --aqua-surface: #0D1B2A;
+  --aqua-surface-elevated: #122438;
+  --aqua-border: rgba(148, 163, 184, 0.16);
+  --aqua-teal: #14B8A6;
+  --aqua-cyan: #38BDF8;
+  --aqua-text: #F1F5F9;
+  --aqua-muted: #94A3B8;
+  --aqua-amber: #F59E0B;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--aqua-bg);
+    color: var(--aqua-text);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .aqua-card {
+    background-color: var(--aqua-surface);
+    border: 1px solid var(--aqua-border);
+    box-shadow: 0 10px 30px -12px rgba(2, 8, 18, 0.65);
+  }
+
+  .aqua-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(13, 27, 42, 0.88),
+      rgba(9, 21, 36, 0.78)
+    );
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--aqua-border);
+  }
+
+  .aqua-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: #122438;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    cursor: pointer;
+  }
+
+  .aqua-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #14B8A6;
+    border: 2px solid #050D18;
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.35);
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+
+  .aqua-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    background: #2DD4BF;
+  }
+
+  .aqua-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #14B8A6;
+    border: 2px solid #050D18;
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.35);
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-ripple {
+  animation: rippleExpand 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ripple-delay {
+  animation: rippleExpand 4.2s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+.animate-ripple-delay-2 {
+  animation: rippleExpand 4.2s cubic-bezier(0.16, 1, 0.3, 1) 2.8s infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ripple,
+  .animate-ripple-delay,
+  .animate-ripple-delay-2,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}

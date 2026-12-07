@@ -1,0 +1,95 @@
+{
+  "metrics": {
+    "Logistic Regression": {
+      "acc": 0.524390243902439,
+      "prec": 0.4146341463414634,
+      "rec": 0.53125,
+      "f1": 0.4657534246575342,
+      "cm": [
+        [
+          208,
+          192
+        ],
+        [
+          120,
+          136
+        ]
+      ]
+    },
+    "Decision Tree": {
+      "acc": 0.6265243902439024,
+      "prec": 0.5523809523809524,
+      "rec": 0.2265625,
+      "f1": 0.32132963988919666,
+      "cm": [
+        [
+          353,
+          47
+        ],
+        [
+          198,
+          58
+        ]
+      ]
+    },
+    "Random Forest": {
+      "acc": 0.6478658536585366,
+      "prec": 0.5576036866359447,
+      "rec": 0.47265625,
+      "f1": 0.5116279069767442,
+      "cm": [
+        [
+          304,
+          96
+        ],
+        [
+          135,
+          121
+        ]
+      ]
+    }
+  },
+  "featureImportance": {
+    "randomForest": {
+      "ph": 0.1611,
+      "Hardness": 0.1262,
+      "Solids": 0.1096,
+      "Chloramines": 0.1206,
+      "Sulfate": 0.1705,
+      "Conductivity": 0.0869,
+      "Organic_carbon": 0.0747,
+      "Trihalomethanes": 0.0767,
+      "Turbidity": 0.0737
+    },
+    "decisionTree": {
+      "ph": 0.3504,
+      "Hardness": 0.0603,
+      "Solids": 0.0635,
+      "Chloramines": 0.0901,
+      "Sulfate": 0.3093,
+      "Conductivity": 0.0447,
+      "Organic_carbon": 0.0,
+      "Trihalomethanes": 0.0502,
+      "Turbidity": 0.0317
+    }
+  },
+  "sourceTrainingSklearnVersion": "1.9.1",
+  "precisionAnalysis": {
+    "treeThresholdsDecimals": 3,
+    "treeLeafProbDecimals": 3,
+    "logisticRegressionParamsDecimals": 4,
+    "logisticRegressionInterceptFullPrecision": true,
+    "mediansDecimals": 4,
+    "featureImportanceDecimals": 4,
+    "rangesAndPresetsDecimals": 2,
+    "correlationDecimals": 2,
+    "histogramEdgesDecimals": 3,
+    "rfMaxProbDiffOnTestSet": 0.006833,
+    "rfMeanProbDiffOnTestSet": 8.4e-05,
+    "rfClassFlipsOnTestSet": 0,
+    "lrMaxProbDiffOnTestSet": 7.6e-05,
+    "lrMeanProbDiffOnTestSet": 1.6e-05,
+    "lrClassFlipsOnTestSet": 0,
+    "testSetSize": 656
+  }
+}
